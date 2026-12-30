@@ -9,6 +9,7 @@ import {
   getAlbumWithPhotos,
 } from "@/lib/contentful/services/album.service";
 import { buildAlbumJsonLd } from "@/lib/seo/structured-data.util";
+import { serializeJsonLd } from "@/lib/seo/json-ld.util";
 
 export const dynamicParams = false;
 
@@ -68,7 +69,7 @@ export default async function AlbumPage({ params }: Props) {
     <main className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-neutral-500">

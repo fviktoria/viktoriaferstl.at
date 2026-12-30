@@ -3,6 +3,7 @@
 import { FC, useEffect } from "react";
 import PhotoSwipeLightbox from "photoswipe/lightbox";
 import "photoswipe/style.css";
+import { createTextElement } from "@/lib/dom/text-element.util";
 
 interface Props {
   galleryId: string;
@@ -30,7 +31,7 @@ export const Lightbox: FC<Props> = ({ galleryId }) => {
               | HTMLAnchorElement
               | undefined;
             if (!a) {
-              el.innerHTML = "";
+              el.replaceChildren();
               return;
             }
             const title = a.dataset.pswpTitle ?? "";
@@ -38,13 +39,13 @@ export const Lightbox: FC<Props> = ({ galleryId }) => {
             const location = a.dataset.pswpLocation ?? "";
             const date = a.dataset.pswpDate ?? "";
             const meta = [location, date].filter(Boolean).join(" · ");
-            el.innerHTML = [
-              title ? `<strong>${title}</strong>` : "",
-              description ? `<p>${description}</p>` : "",
-              meta ? `<small>${meta}</small>` : "",
-            ]
-              .filter(Boolean)
-              .join("");
+            el.replaceChildren(
+              ...[
+                createTextElement("strong", title),
+                createTextElement("p", description),
+                createTextElement("small", meta),
+              ].filter((child) => child !== null),
+            );
           });
         },
       });
